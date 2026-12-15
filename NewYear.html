@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодишни късмети – 5. клас</title>
+    <!-- Зареждане на Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Зареждане на Google Fonts (Inter и Playfair Display за празнични заглавия) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#10213e',
+                            900: '#091326',
+                            950: '#050b17',
+                        },
+                        gold: {
+                            300: '#fde08d',
+                            400: '#f5c451',
+                            500: '#e2a829',
+                            600: '#b88114',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Анимация за падащи снежинки */
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) translateX(25px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #ffffff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: snowfall linear infinite;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Златист блясък около картите */
+        .gold-glow {
+            box-shadow: 0 10px 35px -5px rgba(226, 168, 41, 0.18), 0 0 15px rgba(245, 196, 81, 0.1);
+        }
+
+        .gold-card-border {
+            background: linear-gradient(145deg, rgba(16, 33, 62, 0.92), rgba(9, 19, 38, 0.96));
+            border: 1px solid rgba(245, 196, 81, 0.35);
+        }
+
+        /* Скролбар за историята на изтеглените ученици */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(9, 19, 38, 0.5);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(245, 196, 81, 0.4);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 196, 81, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Контейнер за снежинките -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- Основно съдържание -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        
+        <!-- Заглавна секция -->
+        <header class="text-center mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-3">
+                <span>✨ Празничен час на класа • 5. клас ✨</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-200 drop-shadow-sm">
+                Новогодишна баница с късмети
+            </h1>
+            <p class="mt-2 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+                Изберете ученик на случаен принцип и изтеглете вълшебно новогодишно четиристишие, съчинено специално за него!
+            </p>
+        </header>
+
+        <!-- Основна двуколонна мрежа -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            
+            <!-- ЛЯВА КОЛОНА: Случаен избор на ученик (7 колони на големи екрани) -->
+            <section class="lg:col-span-7 gold-card-border gold-glow rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <!-- Заглавие и брояч -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-700/70">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-2xl" aria-hidden="true">🎁</span>
+                            <h2 class="text-lg sm:text-xl font-bold text-gold-300">1. Избор на ученик</h2>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                            <span id="counter-picked" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                Избрани: 0 / 27
+                            </span>
+                            <span id="counter-remaining" class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30">
+                                Оставащи: 27
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Дисплей за избрания ученик -->
+                    <div class="my-6 sm:my-8">
+                        <div id="student-stage" class="relative min-h-[165px] sm:min-h-[190px] rounded-2xl bg-navy-950/80 border-2 border-gold-400/40 flex flex-col items-center justify-center p-6 text-center transition-all duration-300">
+                            <!-- Декоративни звездички в ъглите -->
+                            <span class="absolute top-3 left-4 text-gold-400/50 text-lg">✦</span>
+                            <span class="absolute top-3 right-4 text-gold-400/50 text-lg">✦</span>
+                            <span class="absolute bottom-3 left-4 text-gold-400/50 text-lg">✦</span>
+                            <span class="absolute bottom-3 right-4 text-gold-400/50 text-lg">✦</span>
+
+                            <p id="student-subtitle" class="text-xs sm:text-sm uppercase tracking-widest text-slate-400 mb-2 font-medium">
+                                Натиснете бутона, за да изтеглите име
+                            </p>
+                            <div id="selected-student-display" class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight transition-transform duration-200">
+                                🎄 Кой е наред? 🎄
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Бутон за избор -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button id="pick-student-btn" type="button"
+                            class="flex-1 py-4 px-6 rounded-2xl font-bold text-base sm:text-lg text-navy-950 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 hover:from-gold-200 hover:to-gold-400 active:scale-[0.98] transition-all shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-gold-300">
+                            <span class="text-xl">🎲</span>
+                            <span id="pick-btn-text">Избери ученик</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Списък / История на изтеглените ученици -->
+                <div class="mt-8 pt-5 border-t border-slate-700/70">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                            <span>📜 Вече изтеглени ученици:</span>
+                        </h3>
+                        <button id="reset-btn" type="button"
+                            class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer">
+                            🔄 Нулирай / Започни отначало
+                        </button>
+                    </div>
+
+                    <div id="picked-history" class="min-h-[76px] max-h-[180px] overflow-y-auto p-3 rounded-2xl bg-navy-950/60 border border-slate-800 flex flex-wrap gap-2 content-start">
+                        <p id="empty-history-msg" class="text-xs sm:text-sm text-slate-500 italic w-full text-center py-4">
+                            Все още няма изтеглени ученици.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ДЯСНА КОЛОНА: Новогодишен късмет с AI (5 колони на големи екрани) -->
+            <section class="lg:col-span-5 gold-card-border gold-glow rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <!-- Заглавие -->
+                    <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-700/70">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-2xl animate-float" aria-hidden="true">🥧</span>
+                            <h2 class="text-lg sm:text-xl font-bold text-gold-300">2. Новогодишен късмет</h2>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-medium">
+                            AI Магия ✨
+                        </span>
+                    </div>
+
+                    <!-- Картичка с късмета -->
+                    <div class="my-6 sm:my-8">
+                        <div id="fortune-card" class="relative min-h-[240px] rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-100 text-navy-900 p-6 sm:p-7 shadow-inner border-2 border-gold-400 flex flex-col justify-between">
+                            
+                            <!-- Горна лента на късметчето -->
+                            <div class="flex items-center justify-between border-b border-amber-300/80 pb-2.5 mb-3">
+                                <span id="fortune-recipient" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-800">
+                                    🍀 Късмет от баницата
+                                </span>
+                                <span class="text-lg">🎊</span>
+                            </div>
+
+                            <!-- Съдържание на стихчето или състояние при зареждане -->
+                            <div id="fortune-content" class="my-auto py-2 text-center">
+                                <p class="font-serif italic text-lg sm:text-xl text-navy-900 leading-relaxed">
+                                    „Натисни бутона по-долу,<br>
+                                    за да разчупиш баницата<br>
+                                    и да откриеш своя весел<br>
+                                    новогодишен късмет!“
+                                </p>
+                            </div>
+
+                            <!-- Индикатор за зареждане (скрит по подразбиране) -->
+                            <div id="fortune-loading" class="hidden my-auto py-6 flex flex-col items-center justify-center text-center">
+                                <div class="w-10 h-10 border-4 border-amber-300 border-t-amber-600 rounded-full animate-spin mb-3"></div>
+                                <p class="text-sm sm:text-base font-bold text-amber-900 animate-pulse">
+                                    Мъдрецът съчинява късмет...
+                                </p>
+                                <p class="text-xs text-amber-700 mt-1">Подреждаме най-веселите рими ✨</p>
+                            </div>
+
+                            <!-- Долен декоративен ред -->
+                            <div class="flex items-center justify-between border-t border-amber-300/80 pt-2.5 mt-3 text-xs text-amber-800/80 font-medium">
+                                <span>Щастлива Нова Година!</span>
+                                <span>❄️ 5. клас ❄️</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Бутон за генериране на късмет -->
+                <div>
+                    <button id="generate-fortune-btn" type="button"
+                        class="w-full py-4 px-6 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 active:scale-[0.98] transition-all shadow-lg shadow-emerald-900/40 border border-emerald-400/30 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                        <span class="text-xl">🥠</span>
+                        <span>Изтегли новогодишен късмет</span>
+                    </button>
+                    <p class="text-center text-xs text-slate-400 mt-3">
+                        Всеки късмет се създава на момента с изкуствен интелект.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Персонализиран модален прозорец за потвърждение (замества confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4">
+        <div class="bg-navy-900 border border-gold-400/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl text-center">
+            <div class="w-14 h-14 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl mx-auto mb-4 border border-rose-500/30">
+                🔄
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Започване отначало?</h3>
+            <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+                Сигурни ли сте, че искате да изчистите списъка с вече изтеглените ученици и да върнете всички 27 имена отново в играта?
+            </p>
+            <div class="flex gap-3">
+                <button id="cancel-reset-btn" type="button"
+                    class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors cursor-pointer">
+                    Отказ
+                </button>
+                <button id="confirm-reset-btn" type="button"
+                    class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-900/40 transition-colors cursor-pointer">
+                    Да, нулирай
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипт за логиката на приложението -->
+    <script>
+        // Точен списък на 27-те ученици от 5. клас
+        const ALL_STUDENTS = [
+            "Александър Великов",
+            "Александър Тодоров",
+            "Виктор",
+            "Виктория",
+            "Владислав",
+            "Георги",
+            "Григор",
+            "Давид",
+            "Даниел",
+            "Елена",
+            "Елица",
+            "Зара",
+            "Ивайло Златковски",
+            "Ивайло Илиев",
+            "Илиян",
+            "Йоан",
+            "Калоян",
+            "Леа",
+            "Марина",
+            "Мериан",
+            "Никола Мартинов",
+            "Никола Кучев",
+            "Николай",
+            "Станислав",
+            "Стефан",
+            "Теодоси",
+            "Яница"
+        ];
+
+        const STORAGE_KEY = 'new_year_5th_grade_picked_v1';
+
+        // Състояние на приложението
+        let pickedStudents = [];
+        let currentStudent = null;
+        let isShuffling = false;
+        let isGeneratingFortune = false;
+        let usedFortunesHistory = []; // За избягване на повтарящи се мотиви
+
+        // Референции към DOM елементите
+        const counterPickedEl = document.getElementById('counter-picked');
+        const counterRemainingEl = document.getElementById('counter-remaining');
+        const studentSubtitleEl = document.getElementById('student-subtitle');
+        const selectedStudentDisplayEl = document.getElementById('selected-student-display');
+        const studentStageEl = document.getElementById('student-stage');
+        const pickStudentBtn = document.getElementById('pick-student-btn');
+        const pickBtnText = document.getElementById('pick-btn-text');
+        const pickedHistoryEl = document.getElementById('picked-history');
+        const resetBtn = document.getElementById('reset-btn');
+
+        const confirmModal = document.getElementById('confirm-modal');
+        const cancelResetBtn = document.getElementById('cancel-reset-btn');
+        const confirmResetBtn = document.getElementById('confirm-reset-btn');
+
+        const fortuneRecipientEl = document.getElementById('fortune-recipient');
+        const fortuneContentEl = document.getElementById('fortune-content');
+        const fortuneLoadingEl = document.getElementById('fortune-loading');
+        const generateFortuneBtn = document.getElementById('generate-fortune-btn');
+
+        /**
+         * Генерира падащи снежинки на заден план за зимна атмосфера
+         */
+        function createSnowflakes() {
+            const snowContainer = document.getElementById('snow-container');
+            const snowflakeChars = ['❄', '❅', '❆', '•'];
+            const count = 35;
+
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                
+                const left = Math.random() * 100;
+                const size = Math.random() * 14 + 10; // 10px - 24px
+                const duration = Math.random() * 10 + 8; // 8s - 18s
+                const delay = Math.random() * 10;
+
+                flake.style.left = `${left}vw`;
+                flake.style.fontSize = `${size}px`;
+                flake.style.animationDuration = `${duration}s`;
+                flake.style.animationDelay = `-${delay}s`;
+
+                snowContainer.appendChild(flake);
+            }
+        }
+
+        /**
+         * Зарежда запазения прогрес от localStorage
+         */
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        // Валидираме, че запазените имена са от основния списък
+                        pickedStudents = parsed.filter(name => ALL_STUDENTS.includes(name));
+                        if (pickedStudents.length > 0) {
+                            currentStudent = pickedStudents[pickedStudents.length - 1];
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Неуспешно зареждане от localStorage:', e);
+                pickedStudents = [];
+            }
+        }
+
+        /**
+         * Запазва текущия списък с изтеглени ученици в localStorage
+         */
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(pickedStudents));
+            } catch (e) {
+                console.warn('Неуспешно записване в localStorage:', e);
+            }
+        }
+
+        /**
+         * Връща масив от учениците, които все още не са изтеглени
+         */
+        function getRemainingStudents() {
+            return ALL_STUDENTS.filter(student => !pickedStudents.includes(student));
+        }
+
+        /**
+         * Обновява интерфейса според текущото състояние
+         */
+        function updateUI() {
+            const total = ALL_STUDENTS.length;
+            const pickedCount = pickedStudents.length;
+            const remainingCount = total - pickedCount;
+
+            // Обновяване на броячите
+            counterPickedEl.textContent = `Избрани: ${pickedCount} / ${total}`;
+            counterRemainingEl.textContent = `Оставащи: ${remainingCount}`;
+
+            // Обновяване на централния екран за ученик
+            if (currentStudent && !isShuffling) {
+                studentSubtitleEl.textContent = '✨ Избраният ученик е: ✨';
+                selectedStudentDisplayEl.textContent = currentStudent;
+                selectedStudentDisplayEl.classList.remove('text-white');
+                selectedStudentDisplayEl.classList.add('text-gold-300');
+                fortuneRecipientEl.textContent = `🍀 Късмет за: ${currentStudent}`;
+            } else if (!currentStudent && !isShuffling) {
+                studentSubtitleEl.textContent = 'Натиснете бутона, за да изтеглите име';
+                selectedStudentDisplayEl.textContent = '🎄 Кой е наред? 🎄';
+                selectedStudentDisplayEl.classList.remove('text-gold-300');
+                selectedStudentDisplayEl.classList.add('text-white');
+                fortuneRecipientEl.textContent = '🍀 Късмет от баницата';
+            }
+
+            // Проверка дали всички 27 ученици са избрани
+            if (remainingCount === 0 && !isShuffling) {
+                pickStudentBtn.disabled = true;
+                pickBtnText.textContent = 'Всички 27 ученици са избрани! 🎉';
+                studentSubtitleEl.textContent = 'Всички получиха своя ред!';
+            } else if (!isShuffling) {
+                pickStudentBtn.disabled = false;
+                pickBtnText.textContent = 'Избери ученик';
+            }
+
+            // Рендиране на списъка с изтеглените ученици
+            renderPickedHistory();
+        }
+
+        /**
+         * Визуализира чиповете с вече изтеглените ученици по реда на тегленето
+         */
+        function renderPickedHistory() {
+            pickedHistoryEl.innerHTML = '';
+
+            if (pickedStudents.length === 0) {
+                pickedHistoryEl.innerHTML = `
+                    <p class="text-xs sm:text-sm text-slate-500 italic w-full text-center py-4">
+                        Все още няма изтеглени ученици.
+                    </p>
+                `;
+                return;
+            }
+
+            pickedStudents.forEach((student, index) => {
+                const isLatest = index === pickedStudents.length - 1;
+                const badge = document.createElement('span');
+                badge.className = isLatest
+                    ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-gold-400 text-navy-950 shadow-sm'
+                    : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-navy-800 text-slate-200 border border-slate-700';
+                
+                badge.innerHTML = `<span class="opacity-60 text-xs">${index + 1}.</span> ${student}`;
+                pickedHistoryEl.appendChild(badge);
+            });
+
+            // Автоматично скролиране до последния добавен ученик
+            pickedHistoryEl.scrollTop = pickedHistoryEl.scrollHeight;
+        }
+
+        /**
+         * Избира случаен ученик с кратка анимация на разбъркване
+         */
+        function handlePickStudent() {
+            if (isShuffling) return;
+
+            const remaining = getRemainingStudents();
+            if (remaining.length === 0) {
+                updateUI();
+                return;
+            }
+
+            isShuffling = true;
+            pickStudentBtn.disabled = true;
+            pickBtnText.textContent = 'Разбъркване...';
+            studentSubtitleEl.textContent = '❄️ Зимната шапка избира... ❄️';
+            studentStageEl.classList.add('border-gold-300', 'scale-[1.01]');
+
+            // Ако остава само 1 ученик, го избираме с кратка пауза
+            let ticks = 0;
+            const totalTicks = remaining.length === 1 ? 6 : 16;
+
+            const interval = setInterval(() => {
+                // Показваме случайно име от оставащите за визуален ефект
+                const randomPreview = remaining[Math.floor(Math.random() * remaining.length)];
+                selectedStudentDisplayEl.textContent = randomPreview;
+                selectedStudentDisplayEl.classList.toggle('scale-105');
+
+                ticks++;
+                if (ticks >= totalTicks) {
+                    clearInterval(interval);
+                    selectedStudentDisplayEl.classList.remove('scale-105');
+                    studentStageEl.classList.remove('border-gold-300', 'scale-[1.01]');
+
+                    // Финален криптографски или равномерен случаен избор от оставащите
+                    const finalIndex = Math.floor(Math.random() * remaining.length);
+                    const chosen = remaining[finalIndex];
+
+                    pickedStudents.push(chosen);
+                    currentStudent = chosen;
+                    isShuffling = false;
+
+                    saveState();
+                    updateUI();
+
+                    // Лек визуален акцент при избор
+                    selectedStudentDisplayEl.classList.add('scale-110');
+                    setTimeout(() => {
+                        selectedStudentDisplayEl.classList.remove('scale-110');
+                    }, 250);
+                }
+            }, 75);
+        }
+
+        /**
+         * Извиква Gemini API с exponential backoff за генериране на новогодишно четиристишие
+         */
+        async function fetchFortuneFromGemini(studentName) {
+            const apiKey = ""; // В среда на Canvas ключът се подава автоматично
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const themes = [
+                "успехи в училище, шестици и весели междучасия",
+                "нови приятели, приключения и сбъднати мечти",
+                "звезден късмет, пътешествия и игри",
+                "много смях, спортни победи и открития",
+                "любопитство, книги, технологии и творчество",
+                "здраве, усмивки и вълшебни изненади"
+            ];
+            const randomTheme = themes[Math.floor(Math.random() * themes.length)];
+
+            const systemPrompt = `Ти си весел новогодишен мъдрец, който пише кратки късмети от баница за ученици в 5. клас (11-12 годишни) на български език.
+Правила:
+1. Напиши ТОЧНО ЕДНО четиристишие (4 кратки, звънки реда в рима - ААББ или АБАБ).
+2. Тонът трябва да е позитивен, забавен, топъл и подходящ за петокласници.
+3. Не добавяй заглавия, обяснения, кавички или допълнителен текст – върни само самото четиристишие на 4 реда.`;
+
+            const userQuery = studentName
+                ? `Съчини ново, оригинално новогодишно четиристишие-късмет за ученик на име ${studentName}. Акцент: ${randomTheme}. Можеш да вплетеш името или просто да го адресираш към него.`
+                : `Съчини ново, оригинално новогодишно четиристишие-късмет от празничната баница за петокласник. Акцент: ${randomTheme}.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    temperature: 0.95,
+                    maxOutputTokens: 150
+                }
+            };
+
+            const maxRetries = 4;
+            let delay = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (text && text.trim().length > 0) {
+                        return text.trim();
+                    }
+                    throw new Error('Empty response from model');
+                } catch (error) {
+                    if (attempt === maxRetries) {
+                        throw error;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        /**
+         * Резервни празнични четиристишия при липса на интернет връзка
+         */
+        function getFallbackFortune(studentName) {
+            const fallbacks = [
+                "Нова година с усмивка посрещай,\nсмело мечтай и успехи обещавай!\nШестици в бележника нека валят,\nа верни приятели с теб да вървят!",
+                "Пада ти се късмет от баницата златна –\nгодина весела, здрава и благодатна!\nВ игри и уроци ще бъдеш герой,\nа радост и смях ще има безброй!",
+                "Звезда новогодишна над теб ще изгрее,\nвсичко, що хванеш, в успех ще узрее!\nМного усмивки, чудесни игри\nи сбъднати тайни, вълшебни мечти!",
+                "Късметът ти носи пътуване ново,\nзнания, смях и вълшебно слово!\nСмело напред в пети клас ти върви\nи с добрина всеки ден озари!"
+            ];
+            const index = usedFortunesHistory.length % fallbacks.length;
+            usedFortunesHistory.push(index);
+            return fallbacks[index];
+        }
+
+        /**
+         * Обработва натискането на бутона "Изтегли новогодишен късмет"
+         */
+        async function handleGenerateFortune() {
+            if (isGeneratingFortune) return;
+
+            isGeneratingFortune = true;
+            generateFortuneBtn.disabled = true;
+
+            // Показваме анимацията за зареждане
+            fortuneContentEl.classList.add('hidden');
+            fortuneLoadingEl.classList.remove('hidden');
+
+            if (currentStudent) {
+                fortuneRecipientEl.textContent = `🍀 Късмет за: ${currentStudent}`;
+            } else {
+                fortuneRecipientEl.textContent = '🍀 Новогодишен късмет';
+            }
+
+            let poem = '';
+            try {
+                poem = await fetchFortuneFromGemini(currentStudent);
+            } catch (err) {
+                // Ако API заявката не успее (напр. офлайн режим), използваме резервно стихче
+                poem = getFallbackFortune(currentStudent);
+            }
+
+            // Форматираме редовете красиво
+            const formattedLines = poem
+                .replace(/^["„“]|["„“]$/g, '')
+                .split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0)
+                .join('<br>');
+
+            fortuneContentEl.innerHTML = `
+                <p class="font-serif italic text-lg sm:text-xl text-navy-950 font-semibold leading-relaxed">
+                    „${formattedLines}“
+                </p>
+            `;
+
+            fortuneLoadingEl.classList.add('hidden');
+            fortuneContentEl.classList.remove('hidden');
+
+            isGeneratingFortune = false;
+            generateFortuneBtn.disabled = false;
+        }
+
+        /**
+         * Отваря модала за потвърждение на нулирането
+         */
+        function openResetModal() {
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        }
+
+        /**
+         * Затваря модала за потвърждение
+         */
+        function closeResetModal() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        }
+
+        /**
+         * Нулира списъка с изтеглени ученици и изчиства localStorage
+         */
+        function confirmReset() {
+            pickedStudents = [];
+            currentStudent = null;
+            localStorage.removeItem(STORAGE_KEY);
+            
+            fortuneRecipientEl.textContent = '🍀 Късмет от баницата';
+            fortuneContentEl.innerHTML = `
+                <p class="font-serif italic text-lg sm:text-xl text-navy-900 leading-relaxed">
+                    „Натисни бутона по-долу,<br>
+                    за да разчупиш баницата<br>
+                    и да откриеш своя весел<br>
+                    новогодишен късмет!“
+                </p>
+            `;
+
+            closeResetModal();
+            updateUI();
+        }
+
+        // Регистриране на събитията
+        pickStudentBtn.addEventListener('click', handlePickStudent);
+        generateFortuneBtn.addEventListener('click', handleGenerateFortune);
+        resetBtn.addEventListener('click', openResetModal);
+        cancelResetBtn.addEventListener('click', closeResetModal);
+        confirmResetBtn.addEventListener('click', confirmReset);
+
+        // Затваряне на модала при клик извън кутията
+        confirmModal.addEventListener('click', (e) => {
+            if (e.target === confirmModal) {
+                closeResetModal();
+            }
+        });
+
+        // Инициализация при зареждане на страницата
+        window.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            loadState();
+            updateUI();
+        });
+    </script>
+</body>
+</html>
